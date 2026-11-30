@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareHome | Votre santé, notre mission — Soins à domicile & Tarifs</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        care: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        mint: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-care-600 selection:text-white">
+
+    <!-- ==================== BARRE DE NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo CareHome -->
+                <a href="#accueil" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-care-600 to-mint-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Care<span class="text-care-600">Home</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium text-slate-500 uppercase tracking-wider">Votre santé, notre mission</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+                    <a href="#services" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Nos Services</a>
+                    <a href="#tarifs" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Tarifs & Formules</a>
+                    <a href="#parcours" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Comment ça marche</a>
+                    <a href="#assist" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-care-600 hover:bg-care-50 transition">CareHome Assist (IA)</a>
+                    <a href="#engagements" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Nos Engagements</a>
+                </nav>
+
+                <!-- Boutons Action -->
+                <div class="flex items-center gap-3">
+                    <a href="#reservation" class="inline-flex items-center gap-2 bg-care-600 hover:bg-care-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i> <span class="hidden sm:inline">Demander un soin</span><span class="sm:hidden">Réserver</span>
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#services" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">Nos Services (4 DAS)</a>
+            <a href="#tarifs" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">Grille des Tarifs & Formules</a>
+            <a href="#parcours" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">Parcours en 7 étapes</a>
+            <a href="#assist" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">CareHome Assist (IA)</a>
+            <a href="#engagements" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">Nos 5 Valeurs & Garanties</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="accueil" class="relative overflow-hidden bg-gradient-to-b from-care-50 via-white to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint-100 text-mint-700 text-xs font-bold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-mint-600 animate-pulse"></span>
+                        Plateforme de Soins & Accompagnement à Domicile • Maroc
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Des soins à domicile <span class="text-transparent bg-clip-text bg-gradient-to-r from-care-600 to-mint-600">simples, vérifiés et humains.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        CareHome met en relation les patients, les seniors et leurs familles avec des professionnels de santé diplômés et vérifiés, accompagnés par un <strong>interlocuteur unique</strong> et l'assistant intelligent <strong>CareHome Assist</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#tarifs" class="inline-flex items-center gap-2 bg-care-600 hover:bg-care-700 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg shadow-care-600/20 transition">
+                            Découvrir nos tarifs <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#assist" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold px-6 py-3.5 rounded-2xl shadow-sm transition">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-mint-600"></i> Utiliser CareHome Assist
+                        </a>
+                    </div>
+
+                    <!-- Indicateurs de confiance -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl text-slate-900">100 %</div>
+                            <div class="text-xs text-slate-500">Diplômes & identités vérifiés</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl text-care-600">&lt; 24 h</div>
+                            <div class="text-xs text-slate-500">Réponse & coordination dédiée</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl text-mint-600">4 Pôles</div>
+                            <div class="text-xs text-slate-500">Seniors, Infirmiers, Kiné, Médecins</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Simulateur Rapide de Tarif -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-slate-900">Estimez votre prestation</h2>
+                                <p class="text-xs text-slate-500">Tarifs transparents adaptés au pouvoir d'achat</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-care-50 text-care-700 text-xs font-bold">Devis immédiat</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Type de service (DAS)</label>
+                                <select id="calc-service" onchange="updateEstimate()" class="w-full rounded-xl border border-slate-300 p-3 text-sm bg-white focus:ring-2 focus:ring-care-500 outline-none">
+                                    <option value="180" data-label="Garde-malade & Accompagnement Seniors (Demi-journée)">👵 Garde-malade & Accompagnement Seniors (180 MAD / séance)</option>
+                                    <option value="120" data-label="Soins Infirmiers à domicile (Pansement, injection, perfusion)">💉 Soins Infirmiers à domicile (120 MAD / acte)</option>
+                                    <option value="200" data-label="Kinésithérapie & Rééducation à domicile">🦿 Kinésithérapie & Rééducation (200 MAD / séance)</option>
+                                    <option value="300" data-label="Consultation Médecin à domicile (Partenaires cliniques)">🩺 Consultation Médecin à domicile (300 MAD / visite)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nombre de séances</label>
+                                    <input type="number" id="calc-qty" value="1" min="1" max="30" oninput="updateEstimate()" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Formule choisie</label>
+                                    <select id="calc-plan" onchange="updateEstimate()" class="w-full rounded-xl border border-slate-300 p-3 text-sm bg-white focus:ring-2 focus:ring-care-500 outline-none">
+                                        <option value="1">Standard (Classique)</option>
+                                        <option value="1.15">Premium (+15% Priorité & Suivi)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-gradient-to-r from-care-50 to-mint-50 border border-care-100 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs text-slate-600 font-medium">Estimation totale transparente</div>
+                                    <div id="calc-detail" class="text-[11px] text-slate-500 mt-0.5">1 séance • Formule Standard</div>
+                                </div>
+                                <div class="text-right">
+                                    <span id="calc-total" class="font-display font-extrabold text-2xl text-care-800">180 MAD</span>
+                                </div>
+                            </div>
+
+                            <a href="#reservation" onclick="prefillBookingFromCalc()" class="w-full inline-flex items-center justify-center gap-2 bg-mint-600 hover:bg-mint-700 text-white font-semibold py-3.5 px-5 rounded-xl shadow transition">
+                                Réserver cette prestation <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NOS SERVICES (LES 4 DAS) ==================== -->
+    <section id="services" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Nos Domaines d'Intervention</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Une prise en charge complète et coordonnée à domicile</h2>
+            <p class="text-slate-600 mt-3">
+                Chaque besoin est analysé par votre coordinateur dédié afin de vous proposer le professionnel qualifié le plus adapté à votre situation et à votre quartier.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- DAS 2 : Seniors (Priorité 1) -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-mint-500 shadow-sm hover:shadow-lg transition flex flex-col justify-between relative">
+                <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-mint-600 text-white text-[10px] font-extrabold uppercase">Service Phare</span>
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-700 flex items-center justify-center mb-4">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Garde-malade & Seniors</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Accompagnement bienveillant des personnes âgées ou dépendantes : aide au quotidien, surveillance, compagnie et soutien aux aidants familiaux.
+                    </p>
+                    <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-mint-600"></i> Suivi régulier dans la durée</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-mint-600"></i> Retour d'hospitalisation</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-mint-600"></i> Garde de jour ou de nuit</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">À partir de</span>
+                        <span class="font-display font-extrabold text-lg text-slate-900">180 MAD</span>
+                    </div>
+                    <a href="#tarifs" class="text-xs font-bold text-mint-700 hover:underline">Voir détails →</a>
+                </div>
+            </div>
+
+            <!-- DAS 1 : Soins Infirmiers -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-care-100 text-care-700 flex items-center justify-center mb-4">
+                        <i data-lucide="syringe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Soins Infirmiers à Domicile</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Actes techniques et suivi médical courant réalisés par des infirmiers diplômés d'État, rapides et rigoureux.
+                    </p>
+                    <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-care-600"></i> Pansements simples & complexes</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-care-600"></i> Injections, perfusions & prélèvements</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-care-600"></i> Contrôle tension & glycémie</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">À partir de</span>
+                        <span class="font-display font-extrabold text-lg text-slate-900">120 MAD</span>
+                    </div>
+                    <a href="#tarifs" class="text-xs font-bold text-care-600 hover:underline">Voir détails →</a>
+                </div>
+            </div>
+
+            <!-- DAS 3 : Kinésithérapie -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Kinésithérapie & Rééducation</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Séances de rééducation motrice, respiratoire ou post-traumatique directement chez vous sans fatigue de transport.
+                    </p>
+                    <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Rééducation orthopédique</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Kinésithérapie respiratoire</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Maintien de l'autonomie senior</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">À partir de</span>
+                        <span class="font-display font-extrabold text-lg text-slate-900">200 MAD</span>
+                    </div>
+                    <a href="#tarifs" class="text-xs font-bold text-indigo-600 hover:underline">Voir détails →</a>
+                </div>
+            </div>
+
+            <!-- DAS 4 : Consultations Médecins -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                        <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Consultations Médicales</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Mise en relation conforme et sécurisée avec nos médecins et cliniques partenaires pour un diagnostic à domicile.
+                    </p>
+                    <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Médecine générale à domicile</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Partenariats cliniques agréés</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Orientation & ordonnance</li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">À partir de</span>
+                        <span class="font-display font-extrabold text-lg text-slate-900">300 MAD</span>
+                    </div>
+                    <a href="#tarifs" class="text-xs font-bold text-amber-700 hover:underline">Voir détails →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GRILLE DES TARIFS & FORMULES STANDARD / PREMIUM ==================== -->
+    <section id="tarifs" class="py-16 lg:py-24 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Transparence Tarifaire</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Nos Tarifs & Formules d'Accompagnement</h2>
+                <p class="text-slate-600 mt-3">
+                    Des prix clairs, étudiés pour respecter le pouvoir d'achat des familles tout en garantissant une rémunération juste et un contrôle qualité strict des soignants.
+                </p>
+            </div>
+
+            <!-- Tableau détaillé des tarifs à l'acte / forfait -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-14">
+                <div class="p-6 sm:p-8 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Grille Tarifaire Indicative par Prestation</h3>
+                        <p class="text-xs text-slate-500 mt-1">Tous les tarifs incluent la vérification des diplômes, la coordination personnalisée et le suivi post-intervention.</p>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-mint-50 text-mint-700 text-xs font-bold border border-mint-200">Aucun frais caché</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-200">
+                                <th class="p-4">Catégorie de soin</th>
+                                <th class="p-4">Prestation détaillée</th>
+                                <th class="p-4">Durée / Unité</th>
+                                <th class="p-4">Tarif Standard</th>
+                                <th class="p-4">Pack Régulier (-10%)</th>
+                                <th class="p-4 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <!-- Seniors -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4 font-bold text-mint-700">Garde-malade & Seniors</td>
+                                <td class="p-4 text-slate-700">Accompagnement quotidien, aide à la toilette, repas et vigilance</td>
+                                <td class="p-4 text-slate-500 text-xs">Demi-journée (4h)</td>
+                                <td class="p-4 font-extrabold text-slate-900">180 MAD</td>
+                                <td class="p-4 font-bold text-mint-700">162 MAD / séance</td>
+                                <td class="p-4 text-right">
+                                    <button onclick="quickBook('Garde-malade & Seniors (Demi-journée)', 180)" class="px-3.5 py-1.5 rounded-xl bg-care-50 hover:bg-care-600 text-care-700 hover:text-white text-xs font-bold transition">Choisir</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4 font-bold text-mint-700">Garde-malade Journée / Nuit</td>
+                                <td class="p-4 text-slate-700">Présence continue sécurisée pour personne âgée ou dépendante</td>
+                                <td class="p-4 text-slate-500 text-xs">Journée (8h) ou Nuit</td>
+                                <td class="p-4 font-extrabold text-slate-900">320 MAD</td>
+                                <td class="p-4 font-bold text-mint-700">288 MAD / garde</td>
+                                <td class="p-4 text-right">
+                                    <button onclick="quickBook('Garde-malade Journée / Nuit (8h)', 320)" class="px-3.5 py-1.5 rounded-xl bg-care-50 hover:bg-care-600 text-care-700 hover:text-white text-xs font-bold transition">Choisir</button>
+                                </td>
+                            </tr>
+                            <!-- Soins infirmiers -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4 font-bold text-care-700">Soins Infirmiers Simples</td>
+                                <td class="p-4 text-slate-700">Injection, prise de tension, glycémie, ablation de fils</td>
+                                <td class="p-4 text-slate-500 text-xs">Par acte (30 min)</td>
+                                <td class="p-4 font-extrabold text-slate-900">120 MAD</td>
+                                <td class="p-4 font-bold text-mint-700">108 MAD / acte</td>
+                                <td class="p-4 text-right">
+                                    <button onclick="quickBook('Soins Infirmiers Simples', 120)" class="px-3.5 py-1.5 rounded-xl bg-care-50 hover:bg-care-600 text-care-700 hover:text-white text-xs font-bold transition">Choisir</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4 font-bold text-care-700">Soins Infirmiers Complexes</td>
+                                <td class="p-4 text-slate-700">Pansement post-opératoire, perfusion, sondage, prélèvement</td>
+                                <td class="p-4 text-slate-500 text-xs">Par acte (45-60 min)</td>
+                                <td class="p-4 font-extrabold text-slate-900">170 MAD</td>
+                                <td class="p-4 font-bold text-mint-700">153 MAD / acte</td>
+                                <td class="p-4 text-right">
+                                    <button onclick="quickBook('Soins Infirmiers Complexes', 170)" class="px-3.5 py-1.5 rounded-xl bg-care-50 hover:bg-care-600 text-care-700 hover:text-white text-xs font-bold transition">Choisir</button>
+                                </td>
+                            </tr>
+                            <!-- Kinésithérapie -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4 font-bold text-indigo-700">Kinésithérapie à Domicile</td>
+                                <td class="p-4 text-slate-700">Rééducation fonctionnelle, motrice ou respiratoire personnalisée</td>
+                                <td class="p-4 text-slate-500 text-xs">Séance (45 min)</td>
+                                <td class="p-4 font-extrabold text-slate-900">200 MAD</td>
+                                <td class="p-4 font-bold text-mint-700">180 MAD / séance</td>
+                                <td class="p-4 text-right">
+                                    <button onclick="quickBook('Kinésithérapie à Domicile', 200)" class="px-3.5 py-1.5 rounded-xl bg-care-50 hover:bg-care-600 text-care-700 hover:text-white text-xs font-bold transition">Choisir</button>
+                                </td>
+                            </tr>
+                            <!-- Médecin -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4 font-bold text-amber-700">Consultation Médecin</td>
+                                <td class="p-4 text-slate-700">Visite médicale à domicile via nos cliniques et médecins partenaires</td>
+                                <td class="p-4 text-slate-500 text-xs">Consultation</td>
+                                <td class="p-4 font-extrabold text-slate-900">300 MAD</td>
+                                <td class="p-4 font-bold text-slate-500">Sur devis clinique</td>
+                                <td class="p-4 text-right">
+                                    <button onclick="quickBook('Consultation Médecin Partner', 300)" class="px-3.5 py-1.5 rounded-xl bg-care-50 hover:bg-care-600 text-care-700 hover:text-white text-xs font-bold transition">Choisir</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Comparatif Formule Standard vs Formule Premium -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Formule Standard -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase">Formule Standard</span>
+                            <span class="text-xs text-slate-500">Sans engagement</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold text-slate-900">Accès Classique à la Carte</h3>
+                        <p class="text-sm text-slate-600 mt-2">Idéal pour un besoin ponctuel (pansement, séance de kiné, remplacement d'un aidant).</p>
+                        <div class="my-6 pb-6 border-b border-slate-100">
+                            <span class="font-display text-4xl font-extrabold text-slate-900">0 MAD</span>
+                            <span class="text-sm text-slate-500"> / mois (paiement uniquement à la prestation)</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-care-600 shrink-0"></i><span>Accès complet à la plateforme et à <strong>CareHome Assist</strong></span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-care-600 shrink-0"></i><span>Sélection d'un professionnel diplômé et vérifié</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-care-600 shrink-0"></i><span>Coordination centralisée jusqu'à la visite</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-care-600 shrink-0"></i><span>Évaluation qualité et gestion des réclamations</span></li>
+                        </ul>
+                    </div>
+                    <a href="#reservation" onclick="selectPlanInForm('Standard')" class="mt-8 w-full inline-flex justify-center items-center py-3.5 px-6 rounded-2xl border-2 border-care-600 text-care-700 hover:bg-care-50 font-bold text-sm transition">
+                        Choisir la formule Standard
+                    </a>
+                </div>
+
+                <!-- Formule Premium -->
+                <div class="bg-gradient-to-br from-slate-900 via-care-950 to-slate-900 text-white rounded-3xl p-8 border-2 border-mint-500 shadow-xl flex flex-col justify-between relative">
+                    <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-mint-500 text-slate-950 text-xs font-extrabold uppercase tracking-wide">Recommandé Familles & Seniors</span>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-mint-300 text-xs font-bold uppercase">Formule Premium</span>
+                            <span class="text-xs text-care-200">Priorité & Sérénité</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-extrabold">Accompagnement Suivi & Prioritaire</h3>
+                        <p class="text-sm text-slate-300 mt-2">Conçu pour le suivi régulier des personnes âgées ou dépendantes et la tranquillité des familles.</p>
+                        <div class="my-6 pb-6 border-b border-white/10">
+                            <span class="font-display text-4xl font-extrabold text-white">149 MAD</span>
+                            <span class="text-sm text-slate-300"> / mois + <strong>-10 % sur toutes les prestations</strong></span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-400 shrink-0"></i><span><strong>Priorité d'intervention</strong> (selon couverture de votre zone)</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-400 shrink-0"></i><span><strong>Interlocuteur unique dédié</strong> & planification récurrente</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-400 shrink-0"></i><span>Garantie de remplacement rapide en cas d'imprévu du soignant</span></li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-400 shrink-0"></i><span>Compte-rendu de suivi régulier partagé avec la famille</span></li>
+                        </ul>
+                    </div>
+                    <a href="#reservation" onclick="selectPlanInForm('Premium')" class="mt-8 w-full inline-flex justify-center items-center py-3.5 px-6 rounded-2xl bg-mint-500 hover:bg-mint-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                        Activer la formule Premium
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PARCOURS EN 7 ÉTAPES ==================== -->
+    <section id="parcours" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Simplicité & Sécurité</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Votre parcours de soin en 7 étapes</h2>
+            <p class="text-slate-600 mt-3">Vous n'avez plus à appeler plusieurs professionnels au hasard : CareHome coordonne chaque étape de A à Z.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-7 gap-3">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold text-xs flex items-center justify-center mb-3">1</span>
+                <h4 class="font-bold text-xs text-slate-900">Inscription</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Création rapide de l'espace patient ou aidant familial.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold text-xs flex items-center justify-center mb-3">2</span>
+                <h4 class="font-bold text-xs text-slate-900">Expression besoin</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Via formulaire ou l'interface adaptée CareHome Assist.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold text-xs flex items-center justify-center mb-3">3</span>
+                <h4 class="font-bold text-xs text-slate-900">Analyse & Matching</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Sélection du pro vérifié selon diplômes et proximité.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold text-xs flex items-center justify-center mb-3">4</span>
+                <h4 class="font-bold text-xs text-slate-900">Validation & Tarif</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Confirmation transparente du créneau et du montant.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-mint-600 text-white font-bold text-xs flex items-center justify-center mb-3">5</span>
+                <h4 class="font-bold text-xs text-slate-900">Soin à domicile</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Intervention ponctuelle et bienveillante chez vous.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-mint-600 text-white font-bold text-xs flex items-center justify-center mb-3">6</span>
+                <h4 class="font-bold text-xs text-slate-900">Suivi continu</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Compte-rendu et ajustement si besoin récurrent.</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="w-7 h-7 rounded-lg bg-mint-600 text-white font-bold text-xs flex items-center justify-center mb-3">7</span>
+                <h4 class="font-bold text-xs text-slate-900">Évaluation</h4>
+                <p class="text-[11px] text-slate-500 mt-1">Avis vérifié et gestion réactive des réclamations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CAREHOME ASSIST (IA ACCESSIBILITÉ) ==================== -->
+    <section id="assist" class="py-16 bg-care-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-500/20 text-mint-300 text-xs font-bold">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Technologie & Bienveillance
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                        CareHome Assist : exprimez vos besoins sans difficulté
+                    </h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Conçu pour rendre la santé accessible à tous, notamment aux personnes âgées ou ayant des difficultés de communication verbale. L'IA organise vos informations en un résumé clair, toujours validé par vous et vérifié par un coordinateur humain.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-xl bg-white/10 text-care-300"><i data-lucide="accessibility" class="w-4 h-4"></i></div>
+                            <div><strong>Interface ergonomique :</strong> Boutons visuels grands formats ou saisie écrite libre.</div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-xl bg-white/10 text-mint-300"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                            <div><strong>Données protégées :</strong> Chiffrement médical strict et confidentialité garantie.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulateur CareHome Assist -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-care-600 text-white flex items-center justify-center">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Assistant CareHome Assist</h3>
+                                    <p class="text-xs text-slate-500">Cliquez sur un pictogramme ou décrivez la situation</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-mint-100 text-mint-700 text-xs font-bold">Gratuit</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button type="button" onclick="selectAssistPreset('senior')" class="p-3 rounded-2xl border border-slate-200 hover:border-mint-500 hover:bg-mint-50 text-left transition">
+                                    <div class="text-xl mb-1">👵</div>
+                                    <div class="text-xs font-bold text-slate-900">Aide Senior</div>
+                                    <div class="text-[11px] text-slate-500">Dès 180 MAD</div>
+                                </button>
+                                <button type="button" onclick="selectAssistPreset('infirmier')" class="p-3 rounded-2xl border border-slate-200 hover:border-care-500 hover:bg-care-50 text-left transition">
+                                    <div class="text-xl mb-1">💉</div>
+                                    <div class="text-xs font-bold text-slate-900">Infirmier(ère)</div>
+                                    <div class="text-[11px] text-slate-500">Dès 120 MAD</div>
+                                </button>
+                                <button type="button" onclick="selectAssistPreset('kine')" class="p-3 rounded-2xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-left transition">
+                                    <div class="text-xl mb-1">🦿</div>
+                                    <div class="text-xs font-bold text-slate-900">Kinésithérapie</div>
+                                    <div class="text-[11px] text-slate-500">Dès 200 MAD</div>
+                                </button>
+                                <button type="button" onclick="selectAssistPreset('medecin')" class="p-3 rounded-2xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 text-left transition">
+                                    <div class="text-xl mb-1">🩺</div>
+                                    <div class="text-xs font-bold text-slate-900">Médecin</div>
+                                    <div class="text-[11px] text-slate-500">Dès 300 MAD</div>
+                                </button>
+                            </div>
+
+                            <div>
+                                <textarea id="assist-input" rows="2" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none" placeholder="Décrivez votre besoin avec vos propres mots (ex: besoin d'une garde-malade bienveillante pour mon père le matin)..."></textarea>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="button" onclick="generateAssistSummary()" class="bg-care-600 hover:bg-care-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                                    <i data-lucide="wand-2" class="w-4 h-4"></i> Préparer ma demande
+                                </button>
+                            </div>
+
+                            <div id="assist-output" class="hidden p-4 rounded-2xl bg-slate-50 border border-care-200 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold uppercase text-care-700">Fiche prête pour validation</span>
+                                    <span id="assist-price-badge" class="px-2.5 py-0.5 rounded-full bg-mint-600 text-white text-[11px] font-bold"></span>
+                                </div>
+                                <p id="assist-summary-text" class="text-xs sm:text-sm text-slate-700"></p>
+                                <div class="pt-2 border-t border-slate-200 flex justify-end">
+                                    <a href="#reservation" onclick="transferAssistToBooking()" class="px-4 py-1.5 rounded-xl bg-care-600 hover:bg-care-700 text-white text-xs font-bold transition">Continuer vers la réservation →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORMULAIRE DE RÉSERVATION & NOS 5 VALEURS ==================== -->
+    <section id="reservation" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <!-- Formulaire de demande de soin -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg">
+                <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Réservation & Coordination</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Planifier une intervention à domicile</h2>
+                <p class="text-xs text-slate-500 mt-1 mb-6">Votre coordinateur CareHome vous recontacte sous 24h pour valider le profil du professionnel et le créneau.</p>
+
+                <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nom complet (Patient ou Aidant) *</label>
+                            <input type="text" id="book-name" required placeholder="Ex: Fatima Zahra..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Téléphone (WhatsApp / Appel) *</label>
+                            <input type="tel" id="book-phone" required placeholder="Ex: 06 00 00 00 00" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Prestation souhaitée *</label>
+                            <input type="text" id="book-service" required value="Garde-malade & Seniors (180 MAD)" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Formule</label>
+                            <select id="book-plan" class="w-full rounded-xl border border-slate-300 p-3 text-sm bg-white focus:ring-2 focus:ring-care-500 outline-none">
+                                <option value="Standard">Formule Standard (À la carte)</option>
+                                <option value="Premium">Formule Premium (149 MAD/mois + -10%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ville / Quartier *</label>
+                            <input type="text" id="book-city" required placeholder="Ex: Casablanca, Rabat, Tanger, Tétouan..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Date souhaitée</label>
+                            <input type="date" id="book-date" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Précisions complémentaires (facultatif)</label>
+                        <textarea id="book-notes" rows="2" placeholder="Disponibilités horaires, besoins particuliers du patient..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-care-600 hover:bg-care-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-care-600/20 transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> Envoyer ma demande de coordination
+                    </button>
+                </form>
+            </div>
+
+            <!-- Nos 5 Valeurs & Engagements -->
+            <div id="engagements" class="lg:col-span-5 space-y-5">
+                <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <h3 class="font-display text-xl font-bold mb-4">Pourquoi faire confiance à CareHome ?</h3>
+                    <div class="space-y-4 text-xs">
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                            <div><strong class="text-sm text-white block">La Confiance</strong><span class="text-slate-300">Vérification systématique des diplômes, certifications et antécédents de chaque soignant.</span></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                            <div><strong class="text-sm text-white block">L'Accessibilité</strong><span class="text-slate-300">Une plateforme intuitive et CareHome Assist pour faciliter l'accès aux soins à domicile.</span></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-care-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                            <div><strong class="text-sm text-white block">La Transparence</strong><span class="text-slate-300">Tarifs affichés à l'avance, qualifications visibles et avis patients certifiés.</span></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-mint-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+                            <div><strong class="text-sm text-white block">La Bienveillance</strong><span class="text-slate-300">Le patient et sa famille au cœur de chaque décision, avec un interlocuteur humain unique.</span></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-mint-600 text-white font-bold flex items-center justify-center shrink-0">5</span>
+                            <div><strong class="text-sm text-white block">La Responsabilité</strong><span class="text-slate-300">Protection des données médicales, respect du cadre légal et suivi après chaque visite.</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Espace Recrutement Professionnels de Santé -->
+                <div class="bg-mint-50 border border-mint-200 rounded-3xl p-6">
+                    <h4 class="font-display font-bold text-base text-mint-900">Vous êtes professionnel de santé ?</h4>
+                    <p class="text-xs text-mint-800 mt-1.5 leading-relaxed">
+                        Infirmiers, garde-malades qualifiés, kinésithérapeutes ou médecins : rejoignez le réseau vérifié CareHome et développez votre activité à domicile en toute sérénité.
+                    </p>
+                    <button type="button" onclick="showToast('Espace candidature ouvert : préparez votre diplôme d\'État et votre CIN pour la vérification qualité.')" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-xs font-bold transition">
+                        Rejoindre le réseau CareHome →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-base text-slate-900">Care<span class="text-care-600">Home</span></span>
+                <span>— « Votre santé, notre mission »</span>
+            </div>
+            <div class="text-center sm:text-right">
+                Plateforme de coordination des soins à domicile au Maroc • Tarifs transparents & Accompagnement personnalisé
+            </div>
+        </div>
+    </footer>
+
+    <!-- Boîte de notification personnalisée (sans alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 text-xs flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-mint-400 shrink-0"></i>
+        <span id="toast-message">Action enregistrée.</span>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERACTIFS ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // Menu mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Notification Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        // Simulateur de tarifs (Hero)
+        function updateEstimate() {
+            const serviceSelect = document.getElementById('calc-service');
+            const unitPrice = parseFloat(serviceSelect.value);
+            const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+            const planSelect = document.getElementById('calc-plan');
+            const isPremium = planSelect.value === '1.15';
+
+            // Réduction -10% sur les actes si formule Premium
+            let total = isPremium ? Math.round(unitPrice * qty * 0.9) : unitPrice * qty;
+            if (qty >= 5 && !isPremium) {
+                total = Math.round(total * 0.9); // Pack régulier -10%
+            }
+
+            document.getElementById('calc-total').textContent = `${total} MAD`;
+            const planName = isPremium ? 'Premium (-10% sur actes)' : (qty >= 5 ? 'Standard (Pack -10%)' : 'Standard');
+            document.getElementById('calc-detail').textContent = `${qty} séance(s) • Formule ${planName}`;
+        }
+
+        function prefillBookingFromCalc() {
+            const serviceSelect = document.getElementById('calc-service');
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const qty = document.getElementById('calc-qty').value;
+            const total = document.getElementById('calc-total').textContent;
+            const isPremium = document.getElementById('calc-plan').value === '1.15';
+
+            document.getElementById('book-service').value = `${selectedOption.getAttribute('data-label')} (x${qty} — Est. ${total})`;
+            document.getElementById('book-plan').value = isPremium ? 'Premium' : 'Standard';
+        }
+
+        function quickBook(serviceName, price) {
+            document.getElementById('book-service').value = `${serviceName} (${price} MAD)`;
+            document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Prestation « ${serviceName} » sélectionnée dans le formulaire.`);
+        }
+
+        function selectPlanInForm(plan) {
+            document.getElementById('book-plan').value = plan;
+            showToast(`Formule ${plan} sélectionnée.`);
+        }
+
+        // CareHome Assist
+        const assistPresets = {
+            senior: {
+                text: "Accompagnement quotidien et garde-malade bienveillante pour personne âgée à domicile (aide aux gestes quotidiens, repas et surveillance).",
+                price: "Dès 180 MAD / demi-journée",
+                service: "Garde-malade & Seniors (180 MAD)"
+            },
+            infirmier: {
+                text: "Soins infirmiers à domicile : changement de pansement, injection ou surveillance des constantes médicales.",
+                price: "Dès 120 MAD / acte",
+                service: "Soins Infirmiers à Domicile (120 MAD)"
+            },
+            kine: {
+                text: "Séances de kinésithérapie et rééducation fonctionnelle à domicile suite à une hospitalisation ou perte de mobilité.",
+                price: "Dès 200 MAD / séance",
+                service: "Kinésithérapie à Domicile (200 MAD)"
+            },
+            medecin: {
+                text: "Demande de consultation médicale à domicile via notre réseau de cliniques et médecins partenaires.",
+                price: "Dès 300 MAD / visite",
+                service: "Consultation Médecin Partner (300 MAD)"
+            }
+        };
+
+        let lastAssistService = "Garde-malade & Seniors (180 MAD)";
+
+        function selectAssistPreset(type) {
+            document.getElementById('assist-input').value = assistPresets[type].text;
+            lastAssistService = assistPresets[type].service;
+            generateAssistSummary();
+        }
+
+        function generateAssistSummary() {
+            const input = document.getElementById('assist-input').value.trim();
+            if (!input) {
+                showToast("Veuillez décrire votre besoin ou cliquer sur un pictogramme.");
+                return;
+            }
+
+            const lower = input.toLowerCase();
+            let badge = "Dès 180 MAD • Garde-malade & Seniors";
+            lastAssistService = "Garde-malade & Seniors (180 MAD)";
+
+            if (lower.includes('infirm') || lower.includes('pansement') || lower.includes('injection')) {
+                badge = "Dès 120 MAD • Soins Infirmiers";
+                lastAssistService = "Soins Infirmiers à Domicile (120 MAD)";
+            } else if (lower.includes('kiné') || lower.includes('rééducation')) {
+                badge = "Dès 200 MAD • Kinésithérapie";
+                lastAssistService = "Kinésithérapie à Domicile (200 MAD)";
+            } else if (lower.includes('médecin') || lower.includes('docteur')) {
+                badge = "Dès 300 MAD • Consultation Médecin";
+                lastAssistService = "Consultation Médecin Partner (300 MAD)";
+            }
+
+            document.getElementById('assist-price-badge').textContent = badge;
+            document.getElementById('assist-summary-text').innerHTML = `
+                <strong>Synthèse de votre besoin :</strong> « ${input} »<br>
+                <span class="text-xs text-slate-500 mt-1 block">✓ Un coordinateur CareHome vérifiera les disponibilités dans votre quartier sous 24h.</span>
+            `;
+            document.getElementById('assist-output').classList.remove('hidden');
+        }
+
+        function transferAssistToBooking() {
+            const input = document.getElementById('assist-input').value.trim();
+            document.getElementById('book-service').value = lastAssistService;
+            document.getElementById('book-notes').value = input;
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('book-name').value;
+            showToast(`Merci ${name} ! Votre demande CareHome a été enregistrée. Votre coordinateur vous contactera sous 24h.`);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
